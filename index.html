@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automatic Certificate Reader & Common Application</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#d7dce5;--blue:#2457c5;--bg:#f4f6fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,sans-serif}.wrap{max-width:1180px;margin:28px auto;padding:0 16px}.hero{background:#14284b;color:#fff;padding:24px;border-radius:14px}.hero h1{margin:0 0 8px;font-size:26px}.hero p{margin:0;color:#dce6ff}.layout{display:grid;grid-template-columns:360px 1fr;gap:18px;margin-top:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 8px #1828480a}.panel h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.drop{border:2px dashed #9aadd4;background:#f8faff;border-radius:10px;padding:18px;text-align:center}.drop input{max-width:100%;margin-top:12px}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer;margin:6px 6px 0 0}.btn.secondary{background:#e9eef9;color:#17366f}.btn:disabled{opacity:.5;cursor:not-allowed}.progress{height:9px;background:#e7ebf2;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;width:0;background:#2b69d1;transition:width .2s}.status{font-size:13px;white-space:pre-wrap;color:#344054;min-height:36px}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:4px}.field label{font-size:12px;font-weight:700;color:#475467}.field input,.field textarea,.field select{width:100%;border:1px solid #cbd2df;border-radius:7px;padding:9px;font:14px Arial;color:#172033;background:white}.field textarea{min-height:64px;resize:vertical}.full{grid-column:1/-1}.section{margin:18px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #cbd2df;padding:7px;text-align:left}th{background:#f0f3f8}td input{width:100%;border:0;padding:5px;font:13px Arial;min-width:70px}.note{background:#fff8e7;border:1px solid #f1d58a;border-radius:8px;padding:10px;font-size:12px;color:#654d13;margin-top:12px}#rawText{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;padding:9px;font:12px/1.4 monospace}.actions{margin:12px 0}.print-head{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.fieldgrid{grid-template-columns:1fr}}
+@page{size:A4;margin:12mm}
+@media print{body{background:white;font-size:11px}.wrap{max-width:none;margin:0;padding:0}.hero,.leftpanel,.no-print,.note,.muted.screen-only{display:none!important}.layout{display:block;margin:0}.panel{border:0;box-shadow:none;padding:0}.rightpanel h2.screen-only{display:none}.print-head{display:block;text-align:center;border-bottom:2px solid #222;padding-bottom:8px;margin-bottom:12px}.print-head h1{font-size:18px;margin:0 0 4px}.print-head p{margin:0;font-size:10px}.fieldgrid{gap:7px 12px}.field label{font-size:9px;color:#222}.field input,.field textarea,.field select{border:0;border-bottom:1px solid #777;border-radius:0;padding:3px 1px;font-size:10px;min-height:18px}.field textarea{min-height:28px}.section{font-size:11px;margin:10px 0 6px;padding-bottom:3px;border-color:#555}.tablewrap{overflow:visible}table{font-size:9px}th,td{padding:4px;border:1px solid #555}td input{font-size:9px;padding:2px;min-width:0}.signature{display:flex;justify-content:space-between;margin-top:32px}.signature div{border-top:1px solid #222;width:35%;text-align:center;padding-top:5px}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero"><h1>Automatic Certificate Reader</h1><p>Upload one scanned PDF → OCR reads certificate details → review and edit → print a common A4 application.</p></header>
+<div class="layout">
+<aside class="panel leftpanel">
+<h2>1. Upload certificates PDF</h2>
+<div class="drop"><strong>Select a scanned PDF</strong><br><span class="muted">One PDF containing multiple certificates / pages</span><br><input id="pdfFile" type="file" accept="application/pdf"></div>
+<div class="actions"><button class="btn" id="readBtn" disabled>Read PDF with OCR</button><button class="btn secondary" id="clearBtn">Clear</button></div>
+<div class="progress"><div id="bar"></div></div><div class="status" id="status">Choose a PDF to begin.</div>
+<div class="note"><b>Privacy:</b> The PDF is processed in your browser; it is not sent to an application server by this page. OCR libraries and English language data are loaded from online CDNs. Check every extracted value against the original certificates before printing. Do not use OCR output as official verification.</div>
+<h2 style="margin-top:20px">OCR text (review)</h2><textarea id="rawText" placeholder="Recognized text from all pages will appear here..."></textarea>
+</aside>
+<main class="panel rightpanel">
+<div class="print-head"><h1>COMMON APPLICATION FORM</h1><p>Applicant Details & Educational Qualifications</p></div>
+<h2 class="screen-only">2. Common Application Form</h2>
+<p class="muted screen-only">OCR fills fields when it can identify them. Please verify and complete missing details.</p>
+<div class="section">Application Details</div><div class="fieldgrid">
+<div class="field"><label>Application / Course For</label><input id="course" placeholder="e.g. Computer Course / Job / Admission"></div>
+<div class="field"><label>Application Date</label><input id="appdate" type="date"></div>
+</div>
+<div class="section">Personal Details</div><div class="fieldgrid">
+<div class="field"><label>Full Name</label><input id="name"></div><div class="field"><label>Date of Birth</label><input id="dob" placeholder="DD-MM-YYYY"></div>
+<div class="field"><label>Father / Guardian Name</label><input id="father"></div><div class="field"><label>Mother Name</label><input id="mother"></div>
+<div class="field"><label>Gender</label><input id="gender"></div><div class="field"><label>Mobile Number</label><input id="mobile"></div>
+<div class="field"><label>Email</label><input id="email" type="email"></div><div class="field"><label>Nationality</label><input id="nationality"></div>
+<div class="field full"><label>Full Address</label><textarea id="address"></textarea></div>
+<div class="field"><label>State</label><input id="state"></div><div class="field"><label>PIN Code</label><input id="pin"></div>
+</div>
+<div class="section">Identification Details (optional)</div><div class="fieldgrid">
+<div class="field"><label>Document Type</label><input id="idtype" placeholder="e.g. Aadhaar / Voter ID"></div><div class="field"><label>Document Number</label><input id="idnumber"></div>
+</div>
+<div class="section">Educational Qualifications</div><div class="tablewrap"><table><thead><tr><th>Qualification</th><th>Board / University</th><th>Year</th><th>Hall Ticket / Roll No.</th><th>Marks / Grade</th></tr></thead><tbody>
+<tr><td>10th / SSC</td><td><input id="sscboard"></td><td><input id="sscyear"></td><td><input id="sscroll"></td><td><input id="sscmarks"></td></tr>
+<tr><td>Intermediate / 12th</td><td><input id="interboard"></td><td><input id="interyear"></td><td><input id="interroll"></td><td><input id="intermarks"></td></tr>
+<tr><td>Degree / Diploma</td><td><input id="degreeboard"></td><td><input id="degreeyear"></td><td><input id="degreeroll"></td><td><input id="degreemarks"></td></tr>
+<tr><td>Other</td><td><input id="otherboard"></td><td><input id="otheryear"></td><td><input id="otherroll"></td><td><input id="othermarks"></td></tr>
+</tbody></table></div>
+<div class="section">Declaration</div><p style="font-size:11px">I declare that the information provided above is true and correct to the best of my knowledge. I understand that the original certificates may be required for verification.</p>
+<div class="signature"><div>Place & Date</div><div>Applicant Signature</div></div>
+<div class="actions no-print"><button class="btn" id="printBtn">Download / Print A4 PDF</button><button class="btn secondary" id="clearFormBtn">Clear form fields</button></div>
+</main></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);let selectedFile=null;
+$('appdate').value=new Date().toISOString().slice(0,10);
+$('pdfFile').addEventListener('change',e=>{selectedFile=e.target.files[0]||null;$('readBtn').disabled=!selectedFile;$('status').textContent=selectedFile?`Selected: ${selectedFile.name} (${(selectedFile.size/1024/1024).toFixed(2)} MB)`:'Choose a PDF to begin.';$('bar').style.width='0%';});
+$('clearBtn').onclick=()=>{$('pdfFile').value='';selectedFile=null;$('readBtn').disabled=true;$('rawText').value='';$('status').textContent='Choose a PDF to begin.';$('bar').style.width='0%';};
+$('clearFormBtn').onclick=()=>{document.querySelectorAll('.rightpanel input,.rightpanel textarea').forEach(x=>{if(x.id!=='appdate')x.value='';});};
+$('printBtn').onclick=()=>window.print();
+function setProgress(p,msg){$('bar').style.width=Math.max(0,Math.min(100,p))+'%';$('status').textContent=msg;}
+function clean(s){return (s||'').replace(/\s+/g,' ').trim();}
+function findValue(text,patterns){for(const p of patterns){const m=text.match(p);if(m&&m[1])return clean(m[1]).replace(/[|]+$/,'');}return '';}
+function fill(id,value){if(value&&!$(id).value)$(id).value=value;}
+function extract(text){const t=text.replace(/\r/g,'\n');
+ const name=findValue(t,[/(?:name\s*of\s*(?:the\s*)?(?:candidate|student)|candidate\s*name|student\s*name|name)\s*[:\-]\s*([A-Z][A-Z .']{2,})/i]);
+ const father=findValue(t,[/(?:father'?s?\s*name|father\s*name|父)\s*[:\-]\s*([A-Z][A-Z .']{2,})/i]);
+ const mother=findValue(t,[/(?:mother'?s?\s*name|mother\s*name)\s*[:\-]\s*([A-Z][A-Z .']{2,})/i]);
+ const dob=findValue(t,[/(?:date\s*of\s*birth|dob|d\.o\.b\.?|born\s*on)\s*[:\-]?\s*(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4})/i]);
+ const mobile=findValue(t,[/(?:mobile|phone|contact\s*no\.?|cell)\s*[:\-]?\s*(\+?\d[\d -]{8,14}\d)/i,/(?:^|\D)([6-9]\d{9})(?:\D|$)/]);
+ const email=findValue(t,[/([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/i]);
+ const gender=findValue(t,[/(?:gender|sex)\s*[:\-]\s*(male|female|other)/i]);
+ const pin=findValue(t,[/(?:pin\s*code|postal\s*code|pincode)\s*[:\-]?\s*(\d{6})/i]);
+ const state=findValue(t,[/(?:state)\s*[:\-]\s*([A-Z ]{3,})/i]);
+ fill('name',name);fill('father',father);fill('mother',mother);fill('dob',dob);fill('mobile',mobile);fill('email',email);fill('gender',gender);fill('pin',pin);fill('state',state);
+ const addr=findValue(t,[/(?:address|residing\s*at)\s*[:\-]\s*([^\n]{8,140})/i]);fill('address',addr);
+ // Identify common education records from OCR text. These are suggestions only; verify before use.
+ const lines=t.split(/\n+/).map(clean).filter(Boolean);
+ const groups=[{key:'ssc',terms:/\b(SSC|S\.S\.C|10TH|SECONDARY SCHOOL)\b/i},{key:'inter',terms:/\b(INTERMEDIATE|INTERMEDIATE EDUCATION|12TH|HSC|10\+2)\b/i},{key:'degree',terms:/\b(DEGREE|B\.A\.|B\.SC|B\.COM|BTECH|B\.TECH|DIPLOMA)\b/i}];
+ for(const g of groups){const ix=lines.findIndex(x=>g.terms.test(x));if(ix>=0){const chunk=lines.slice(Math.max(0,ix-1),Math.min(lines.length,ix+7)).join(' ');const year=(chunk.match(/\b(19|20)\d{2}\b/)||[])[0]||'';const roll=findValue(chunk,[/(?:hall\s*ticket|roll\s*no\.?|register\s*no\.?)\s*[:\-]?\s*([A-Z0-9/-]{5,})/i]);const marks=findValue(chunk,[/(?:GPA|CGPA|percentage|marks|grade)\s*[:\-]?\s*([A-Z0-9.%/ -]{1,15})/i]);fill(g.key+'year',year);fill(g.key+'roll',roll);fill(g.key+'marks',marks);}}
+}
+$('readBtn').onclick=async()=>{if(!selectedFile)return;if(!window.pdfjsLib||!window.Tesseract){setProgress(0,'Could not load PDF/OCR libraries. Check your internet connection and reload.');return;}$('readBtn').disabled=true;let all='';let worker;
+ try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const bytes=await selectedFile.arrayBuffer();const pdf=await pdfjsLib.getDocument({data:bytes}).promise;setProgress(2,`PDF opened. ${pdf.numPages} page(s) found. Starting OCR...`);worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text'){const pct=Math.round((m.progress||0)*100);$('status').textContent=`OCR in progress... ${pct}% on current page`;}}});
+ for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n);const viewport=page.getViewport({scale:1.8});const canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;const result=await worker.recognize(canvas);all+=`\n--- PAGE ${n} ---\n`+(result.data.text||'')+'\n';setProgress(5+90*n/pdf.numPages,`Read page ${n} of ${pdf.numPages}`);canvas.width=canvas.height=1;}
+ $('rawText').value=all;extract(all);setProgress(100,'OCR completed. Review every field, correct mistakes, then Download / Print A4 PDF.');
+ }catch(err){console.error(err);setProgress(0,'Could not read this PDF. Try a clearer scanned PDF, a smaller file, or check your internet connection. Details: '+err.message);}finally{if(worker)await worker.terminate();$('readBtn').disabled=false;}}
+</script></body></html>
