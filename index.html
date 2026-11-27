@@ -30,9 +30,9 @@
 <div class="field"><label>Application Date</label><input id="appdate" type="date"></div>
 </div>
 <div class="section">Personal Details</div><div class="fieldgrid">
-<div class="field"><label>Full Name</label><input id="name"></div><div class="field"><label>Date of Birth</label><input id="dob" placeholder="DD-MM-YYYY"></div>
+<div class="field"><label>Student Name</label><input id="name"></div><div class="field"><label>Date of Birth</label><input id="dob" placeholder="DD-MM-YYYY"></div>
 <div class="field"><label>Father / Guardian Name</label><input id="father"></div><div class="field"><label>Mother Name</label><input id="mother"></div>
-<div class="field"><label>Gender</label><input id="gender"></div><div class="field"><label>Mobile Number</label><input id="mobile"></div>
+<div class="field"><label>Sex</label><input id="gender"></div><div class="field"><label>Mobile Number</label><input id="mobile"></div>
 <div class="field"><label>Email</label><input id="email" type="email"></div><div class="field"><label>Nationality</label><input id="nationality"></div>
 <div class="field full"><label>Full Address</label><textarea id="address"></textarea></div>
 <div class="field"><label>State</label><input id="state"></div><div class="field"><label>PIN Code</label><input id="pin"></div>
@@ -42,7 +42,7 @@
 <div class="field"><label>Aadhaar Name</label><input id="aadhaarname"></div><div class="field"><label>Aadhaar Date of Birth</label><input id="aadhaardob"></div>
 </div>
 <div class="section">Caste / Community & Income Certificate</div><div class="fieldgrid">
-<div class="field"><label>Community / Caste</label><input id="caste"></div><div class="field"><label>Category</label><input id="category" placeholder="SC / ST / BC / OBC / OC"></div>
+<div class="field"><label>Community / Caste</label><input id="caste"></div>
 <div class="field"><label>Caste Certificate Number</label><input id="castecertno"></div><div class="field"><label>Caste Certificate Issue Date</label><input id="casteissuedate"></div>
 <div class="field"><label>Annual Family Income</label><input id="income"></div><div class="field"><label>Income Certificate Number</label><input id="incomecertno"></div>
 <div class="field"><label>Income Certificate Issue Date</label><input id="incomeissuedate"></div><div class="field"><label>Issuing Authority / Mandal</label><input id="issuingauthority"></div>
@@ -92,7 +92,7 @@ function extract(text){
  fill('mobile',findLabel(t,['mobile(?:\\s*number)?','phone(?:\\s*number)?','contact\\s*number']));
  fill('gender',findLabel(t,['gender','sex']));
  fill('nationality',findLabel(t,['nationality']));
- fill('address',findLabel(t,['address\\s*of\\s*the\\s*holder','permanent\\s*address','residential\\s*address','address']));
+ fill('address',findLabel(t,['correspondence\\s*address','corresponding\\s*address','address\\s*for\\s*correspondence','address\\s*of\\s*the\\s*holder','permanent\\s*address','residential\\s*address','address']));
  fill('state',findLabel(t,['state']));
  fill('pin',(t.match(/\b\d{6}\b/)||[])[0]||'');
  fill('email',(t.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)||[])[0]||'');
@@ -105,7 +105,6 @@ function extract(text){
  }
  // Caste/community certificate details
  fill('caste',findLabel(t,['caste','community']));
- fill('category',findLabel(t,['category','caste category','community']));
  fill('castecertno',findLabel(t,['certificate\\s*(?:no|number)','application\\s*no']));
  fill('casteissuedate',findLabel(t,['date\\s*of\\s*issue','issued\\s*on','issue\\s*date']));
  // Income certificate details
